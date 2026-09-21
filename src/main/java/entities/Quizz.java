@@ -4,7 +4,7 @@ package entities;
  *
  * @author Rémi V
  */
-public class QA implements Identifiable {
+public class Quizz implements Identifiable {
     private Integer id;
     private int level;
     private String question;
@@ -46,7 +46,7 @@ public class QA implements Identifiable {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("QA{");
+        sb.append("Quizz{");
         sb.append("id=").append(id);
         sb.append(", level=").append(level);
         sb.append(", question=").append(question);
