@@ -14,20 +14,22 @@ import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import javax.swing.JPanel;
 
 /**
  *
  * @author Florian Manse
  */
 public class SGMenu extends JMenuBar{
-    private JFrame parentFrame; 
+    private JPanel screenPanel; 
     private JMenu games;
     private JMenuItem draw;
     private JMenuItem maths;
     private JMenuItem quizz;
     private JMenuItem admin;
 
-    public SGMenu(JFrame parentFrame) {
+    public SGMenu(JPanel screenPanel) {
+        this.screenPanel = screenPanel;
         this.setMenu();
     }
     
@@ -41,28 +43,28 @@ public class SGMenu extends JMenuBar{
         draw.addMouseListener(new MouseAdapter(){
             @Override
             public void mouseClicked(MouseEvent me) {
-                parentFrame.add(new TabDraw());
+                screenPanel.add(new TabDraw());
             }
         });
         
         maths.addMouseListener(new MouseAdapter(){
             @Override
             public void mouseClicked(MouseEvent me) {
-                parentFrame.add(new TabMaths());
+                screenPanel.add(new TabMaths());
             }
         });
         
         quizz.addMouseListener(new MouseAdapter(){
             @Override
             public void mouseClicked(MouseEvent me) {
-                parentFrame.add(new TabQuizz());
+                screenPanel.add(new TabQuizz());
             }
         });
         
         draw.addMouseListener(new MouseAdapter(){
             @Override
             public void mouseClicked(MouseEvent me) {
-                parentFrame.add(new TabAdmin());
+                screenPanel.add(new TabAdmin());
             }
         });
         

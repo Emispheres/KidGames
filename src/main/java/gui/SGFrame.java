@@ -7,6 +7,7 @@ package gui;
 import java.awt.BorderLayout;
 import java.awt.HeadlessException;
 import javax.swing.JFrame;
+import javax.swing.JPanel;
 
 /**
  *
@@ -14,6 +15,7 @@ import javax.swing.JFrame;
  */
 public class SGFrame extends JFrame{
     SGMenu menubar;
+    JPanel screenZone;
     
     public SGFrame() throws HeadlessException{
         // Initialisation of the general frame
@@ -29,8 +31,12 @@ public class SGFrame extends JFrame{
     private void initGui() {
         // Setup the layout of the frame
         getContentPane().setLayout(new BorderLayout());
+        // Adding the zone where the games are going to be displayed
+        screenZone = new JPanel();
+        this.add(screenZone, BorderLayout.CENTER);
         // Adding menu bar to the frame 
-        menubar = new SGMenu(this);
+        menubar = new SGMenu(screenZone);
         this.add(menubar, BorderLayout.NORTH);
+        
     }
 }

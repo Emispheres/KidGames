@@ -4,6 +4,7 @@
  */
 package gui.Home;
 
+import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 /**
@@ -11,5 +12,6 @@ import javax.swing.JTabbedPane;
  * @author Florian Manse
  */
 public class TabHome extends JTabbedPane{
+    private JPanel parentPanel;
     
 }
