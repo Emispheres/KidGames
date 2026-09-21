@@ -4,6 +4,12 @@
  */
 package gui.Home;
 
+import java.awt.Component;
+import java.awt.FlowLayout;
+import java.awt.GridBagLayout;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
@@ -11,7 +17,34 @@ import javax.swing.JTabbedPane;
  *
  * @author Florian Manse
  */
-public class TabHome extends JTabbedPane{
-    private JPanel parentPanel;
+public class TabHome extends JPanel{
     
+    public TabHome(JTabbedPane parentPanel){
+        setTabHome(parentPanel);        
+    }
+    
+    private void setTabHome(JTabbedPane parentPanel){
+        // Creation of a welcoming message
+        JLabel message = new JLabel("Bienvenue sur KidGames !");
+        message.setAlignmentX(Component.CENTER_ALIGNMENT);
+        // Creation of the buttons to allow user to open new games
+        HomeButton drawButton = new HomeButton("Dessin", parentPanel);
+        HomeButton mathsButton = new HomeButton("Maths", parentPanel);
+        HomeButton quizzButton = new HomeButton("Quizz", parentPanel);
+        // Creation of the panel where to put the buttons
+        JPanel buttonZone = new JPanel();
+        buttonZone.setLayout(new FlowLayout());
+        buttonZone.add(drawButton);
+        buttonZone.add(mathsButton);
+        buttonZone.add(quizzButton);
+        // Setting layout and adding every element to a JPanel
+        JPanel container = new JPanel();
+        container.setLayout(new BoxLayout(container, BoxLayout.Y_AXIS));
+        container.add(message);
+        container.add(Box.createVerticalStrut(15));
+        container.add(buttonZone);  
+        // Setting layout of the TabHome and adding the JPanel where are the elements
+        this.setLayout(new GridBagLayout());    // To center the element on X and Y axis
+        this.add(container);
+    }
 }

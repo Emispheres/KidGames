@@ -4,12 +4,12 @@
  */
 package gui.Quizz;
 
-import javax.swing.JTabbedPane;
+import javax.swing.JPanel;
 
 /**
  *
  * @author Florian Manse
  */
-public class TabQuizz extends JTabbedPane{
+public class TabQuizz extends JPanel{
     
 }

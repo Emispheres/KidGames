@@ -4,12 +4,12 @@
  */
 package gui.Admin;
 
-import javax.swing.JTabbedPane;
+import javax.swing.JPanel;
 
 /**
  *
  * @author Florian Manse
  */
-public class TabAdmin extends JTabbedPane {
+public class TabAdmin extends JPanel {
     
 }
