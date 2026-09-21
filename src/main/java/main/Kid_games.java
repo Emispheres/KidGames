@@ -4,6 +4,8 @@
 
 package main;
 
+import gui.SGFrame;
+
 /**
  *
  * @author Rémi V
@@ -11,6 +13,6 @@ package main;
 public class Kid_games {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        SGFrame game = new SGFrame();
     }
 }
