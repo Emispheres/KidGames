@@ -4,12 +4,12 @@
  */
 package gui.Maths;
 
-import javax.swing.JTabbedPane;
+import javax.swing.JPanel;
 
 /**
  *
  * @author Florian Manse
  */
-public class TabMaths extends JTabbedPane{
+public class TabMaths extends JPanel{
     
 }

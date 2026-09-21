@@ -10,28 +10,27 @@ import gui.Maths.TabMaths;
 import gui.Quizz.TabQuizz;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import javax.swing.JTabbedPane;
 
 /**
  *
  * @author Florian Manse
  */
 public class SGMenu extends JMenuBar{
-    private JFrame parentFrame; 
     private JMenu games;
     private JMenuItem draw;
     private JMenuItem maths;
     private JMenuItem quizz;
     private JMenuItem admin;
 
-    public SGMenu(JFrame parentFrame) {
-        this.setMenu();
+    public SGMenu(JTabbedPane screenPanel) {
+        this.setMenu(screenPanel);
     }
     
-    private void setMenu() {
+    private void setMenu(JTabbedPane screenPanel) {
         games = new JMenu("Jeux");
         draw = new JMenuItem("Dessin");
         maths = new JMenuItem("Maths");
@@ -41,28 +40,28 @@ public class SGMenu extends JMenuBar{
         draw.addMouseListener(new MouseAdapter(){
             @Override
             public void mouseClicked(MouseEvent me) {
-                parentFrame.add(new TabDraw());
+                screenPanel.addTab("Dessin", new TabDraw());
             }
         });
         
         maths.addMouseListener(new MouseAdapter(){
             @Override
             public void mouseClicked(MouseEvent me) {
-                parentFrame.add(new TabMaths());
+                screenPanel.addTab("Maths", new TabMaths());
             }
         });
         
         quizz.addMouseListener(new MouseAdapter(){
             @Override
             public void mouseClicked(MouseEvent me) {
-                parentFrame.add(new TabQuizz());
+                screenPanel.add("Quizz", new TabQuizz());
             }
         });
         
         draw.addMouseListener(new MouseAdapter(){
             @Override
             public void mouseClicked(MouseEvent me) {
-                parentFrame.add(new TabAdmin());
+                screenPanel.add(new TabAdmin());
             }
         });
         

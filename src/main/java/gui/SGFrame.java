@@ -4,9 +4,12 @@
  */
 package gui;
 
+import gui.Home.TabHome;
 import java.awt.BorderLayout;
 import java.awt.HeadlessException;
 import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.JTabbedPane;
 
 /**
  *
@@ -14,6 +17,8 @@ import javax.swing.JFrame;
  */
 public class SGFrame extends JFrame{
     SGMenu menubar;
+    JTabbedPane screenZone;
+    TabHome homeTab;
     
     public SGFrame() throws HeadlessException{
         // Initialisation of the general frame
@@ -29,8 +34,15 @@ public class SGFrame extends JFrame{
     private void initGui() {
         // Setup the layout of the frame
         getContentPane().setLayout(new BorderLayout());
+        // Adding the zone where the games are going to be displayed
+        screenZone = new JTabbedPane();
+        this.add(screenZone, BorderLayout.CENTER);
         // Adding menu bar to the frame 
-        menubar = new SGMenu(this);
+        menubar = new SGMenu(screenZone);
         this.add(menubar, BorderLayout.NORTH);
+        // Adding the home page when the application is openned
+        homeTab = new TabHome(screenZone);
+        screenZone.addTab("Accueil", homeTab);
+        
     }
 }
