@@ -46,12 +46,10 @@ public class Quizz implements Identifiable {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("Quizz{");
-        sb.append("id=").append(id);
-        sb.append(", level=").append(level);
-        sb.append(", question=").append(question);
-        sb.append(", answer=").append(answer);
-        sb.append('}');
+ 
+        sb.append("Niveau ").append(level);
+        sb.append(" : ").append(question);
+        sb.append(" / Réponse : ").append(answer);
         return sb.toString();
     }   
 }

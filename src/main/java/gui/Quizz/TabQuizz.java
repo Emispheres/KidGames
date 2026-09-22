@@ -4,12 +4,21 @@
  */
 package gui.Quizz;
 
+
+import java.awt.Component;
+import java.awt.FlowLayout;
+import java.awt.GridBagLayout;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTabbedPane;
 
 /**
  *
  * @author Florian Manse
  */
 public class TabQuizz extends JPanel{
-    
+
 }
+
