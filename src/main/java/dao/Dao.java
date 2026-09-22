@@ -62,7 +62,7 @@ public abstract class Dao<T extends Identifiable> {
      *
      * @param entity
      */
-    protected void create(T entity) throws DbConnectionException {
+    public void create(T entity) throws DbConnectionException {
         try {
             var stmt = createInsertStatement(entity);
             stmt.executeUpdate();
@@ -102,7 +102,7 @@ public abstract class Dao<T extends Identifiable> {
      *
      * @param entity
      */
-    protected void update(T entity) throws DbConnectionException {
+    public void update(T entity) throws DbConnectionException {
         try {
             var stmt = createUpdateStatement(entity);
             stmt.executeUpdate();

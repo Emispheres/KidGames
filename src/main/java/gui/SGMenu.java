@@ -37,33 +37,14 @@ public class SGMenu extends JMenuBar{
         quizz = new JMenuItem("Quizz");
         admin = new JMenuItem("Admin");
         
-        draw.addMouseListener(new MouseAdapter(){
-            @Override
-            public void mouseClicked(MouseEvent me) {
-                screenPanel.addTab("Dessin", new TabDraw());
-            }
-        });
+        quizz.addActionListener((e) -> screenPanel.addTab("Quizz", new TabQuizz()));
         
-        maths.addMouseListener(new MouseAdapter(){
-            @Override
-            public void mouseClicked(MouseEvent me) {
-                screenPanel.addTab("Maths", new TabMaths());
-            }
-        });
+        draw.addActionListener((e) -> screenPanel.addTab("Dessin", new TabDraw()));
         
-        quizz.addMouseListener(new MouseAdapter(){
-            @Override
-            public void mouseClicked(MouseEvent me) {
-                screenPanel.add("Quizz", new TabQuizz());
-            }
-        });
+        maths.addActionListener((e) -> screenPanel.addTab("Maths", new TabMaths()));
         
-        draw.addMouseListener(new MouseAdapter(){
-            @Override
-            public void mouseClicked(MouseEvent me) {
-                screenPanel.add(new TabAdmin());
-            }
-        });
+        admin.addActionListener((e) -> screenPanel.addTab("Admin", new TabAdmin()));
+        
         
         games.add(draw);
         games.add(maths);
