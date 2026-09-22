@@ -6,16 +6,16 @@ package dao;
  */
 public final class DaoFactory {
 
-    private static DaoQA qa;
+    private static DaoQuizz quizz;
 
     
     private DaoFactory(){}
 
-    public static DaoQA qa() {
-        if (qa == null) {
-            qa = new DaoQA();
+    public static DaoQuizz quizz() {
+        if (quizz == null) {
+            quizz = new DaoQuizz();
         }
-        return qa;
+        return quizz;
     }
     
 }

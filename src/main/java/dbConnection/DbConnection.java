@@ -1,7 +1,5 @@
 package dbConnection;
 
-import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -27,17 +25,13 @@ public final class DbConnection {
                 // Par défaut maven regarde dans src/java/resources
                 // Pour pouvoir y accéder après compilation et création du jar, 
                 // il faut utiliser cette ligne de commande bien compliquée
-                var instream = DbConnection.class.getClassLoader().getResourceAsStream("props");
+                var instream = DbConnection.class.getClassLoader().getResourceAsStream("db.properties");
                 props.load(instream);
                 Class.forName("org.mariadb.jdbc.Driver");
                 String url = props.getProperty("url") + props.getProperty("dbname");
                 connection = DriverManager.getConnection(url, props);
-            } catch (ClassNotFoundException | SQLException ex) {
+            } catch (ClassNotFoundException | SQLException | IOException ex) {
                 throw new DbConnectionException(ex);
-            } catch (FileNotFoundException ex) {
-                System.getLogger(DbConnection.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-            } catch (IOException ex) {
-                System.getLogger(DbConnection.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             }
         }
         return connection;
