@@ -26,9 +26,12 @@ public class HomeButton extends JButton{
             @Override
             public void mouseClicked(MouseEvent me) {
                 switch (text){
-                    case "Dessin" -> parentPanel.addTab("Dessin", new TabDraw());
-                    case "Maths" -> parentPanel.addTab("Maths", new TabMaths());
-                    case "Quizz" -> parentPanel.addTab("Quizz", new TabQuizz());
+                    case "Dessin" -> {parentPanel.addTab("Dessin", new TabDraw());
+                        parentPanel.setSelectedIndex(parentPanel.getTabCount() - 1);}
+                    case "Maths" -> {parentPanel.addTab("Maths", new TabMaths());
+                        parentPanel.setSelectedIndex(parentPanel.getTabCount() - 1);}
+                    case "Quizz" -> {parentPanel.addTab("Quizz", new TabQuizz());
+                        parentPanel.setSelectedIndex(parentPanel.getTabCount() - 1);}
                 }
             }
             
