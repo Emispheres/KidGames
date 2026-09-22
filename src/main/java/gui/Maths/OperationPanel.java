@@ -5,6 +5,10 @@
 package gui.Maths;
 
 import entities.RandomInt;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridBagLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -26,7 +30,10 @@ public class OperationPanel extends JPanel{
         if (difficulty == 2){
             HardCalcul();
         }
-        
+        operationLabel.setFont(new Font("Monospaced", Font.BOLD, 100));
+        setBackground(Color.WHITE);
+        setPreferredSize(new Dimension(200, 150));
+        this.setLayout(new GridBagLayout());
     }
     
     private void EasyCalcul(){
