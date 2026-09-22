@@ -31,6 +31,7 @@ public class HomeButton extends JButton{
                     case "Quizz" -> parentPanel.addTab("Quizz", new TabQuizz());
                 }
             }
+            
         });
     }
     

@@ -1,15 +1,30 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package gui.Draw;
 
-import javax.swing.JTabbedPane;
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
 
 /**
  *
  * @author Florian Manse
  */
-public class TabDraw extends JTabbedPane{
+public class TabDraw extends JPanel {
+        
+    private DrawArea classDraw;
+    private ToolBar classTool; 
     
+    public TabDraw() {
+        
+        // 1. Définir le layout de TabDraw
+        this.setLayout(new BorderLayout());
+
+        // 2. Instancier l'objet (sinon zoneEcriture est null)
+        this.classDraw = new DrawArea();
+        this.classTool = new ToolBar(classDraw);
+        
+        // 3. Ajouter l'instance au panneau
+        this.add(this.classDraw, BorderLayout.CENTER);
+        this.add(this.classTool, BorderLayout.NORTH);
+        
+    }
 }
