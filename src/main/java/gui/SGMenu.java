@@ -1,6 +1,6 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+* Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+* Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package gui;
 
@@ -19,7 +19,8 @@ import javax.swing.JTabbedPane;
  *
  * @author Florian Manse
  */
-public class SGMenu extends JMenuBar{
+public class SGMenu extends JMenuBar {
+
     private JMenu games;
     private JMenuItem draw;
     private JMenuItem maths;
@@ -29,23 +30,34 @@ public class SGMenu extends JMenuBar{
     public SGMenu(JTabbedPane screenPanel) {
         this.setMenu(screenPanel);
     }
-    
+
     private void setMenu(JTabbedPane screenPanel) {
         games = new JMenu("Jeux");
         draw = new JMenuItem("Dessin");
         maths = new JMenuItem("Maths");
         quizz = new JMenuItem("Quizz");
         admin = new JMenuItem("Admin");
-        
-        quizz.addActionListener((e) -> screenPanel.addTab("Quizz", new TabQuizz()));
-        
-        draw.addActionListener((e) -> screenPanel.addTab("Dessin", new TabDraw()));
-        
-        maths.addActionListener((e) -> screenPanel.addTab("Maths", new TabMaths()));
-        
-        admin.addActionListener((e) -> screenPanel.addTab("Admin", new TabAdmin()));
-        
-        
+
+        draw.addActionListener(e -> {
+            screenPanel.addTab("Dessin", new TabDraw());
+            screenPanel.setSelectedIndex(screenPanel.getTabCount() - 1);
+        });
+
+        maths.addActionListener(e -> {
+            screenPanel.addTab("Maths", new TabMaths());
+            screenPanel.setSelectedIndex(screenPanel.getTabCount() - 1);
+        });
+
+        quizz.addActionListener(e -> {
+            screenPanel.add("Quizz", new TabQuizz());
+            screenPanel.setSelectedIndex(screenPanel.getTabCount() - 1);
+        });
+
+        admin.addActionListener(e -> {
+            screenPanel.add("Admin", new TabAdmin());
+            screenPanel.setSelectedIndex(screenPanel.getTabCount() - 1);
+        });
+
         games.add(draw);
         games.add(maths);
         games.add(quizz);
@@ -53,5 +65,3 @@ public class SGMenu extends JMenuBar{
         this.add(admin);
     }
 }
-    
-
