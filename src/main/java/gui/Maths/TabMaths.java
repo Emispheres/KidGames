@@ -61,4 +61,6 @@ public class TabMaths extends JPanel{
     public int getDifficulty(){
         return difficulty;
     }
+    
+    
 }
