@@ -8,11 +8,13 @@ import gui.Admin.TabAdmin;
 import gui.Draw.TabDraw;
 import gui.Maths.TabMaths;
 import gui.Quizz.TabQuizz;
+import hashedPwd.AdminLoginPopup;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
 
 /**
@@ -54,8 +56,16 @@ public class SGMenu extends JMenuBar {
         });
 
         admin.addActionListener(e -> {
-            screenPanel.add("Admin", new TabAdmin());
-            screenPanel.setSelectedIndex(screenPanel.getTabCount() - 1);
+            if (AdminLoginPopup.askAdminPassword(screenPanel)) {
+                screenPanel.add("Admin", new TabAdmin());
+                screenPanel.setSelectedIndex(screenPanel.getTabCount() - 1);
+            } else {
+                JOptionPane.showMessageDialog(
+                        screenPanel, 
+                        "Connexion refusée.", 
+                        "Erreur", 
+                        JOptionPane.ERROR_MESSAGE);
+            }
         });
 
         games.add(draw);
