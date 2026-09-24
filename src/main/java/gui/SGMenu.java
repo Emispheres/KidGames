@@ -11,6 +11,7 @@ import gui.Quizz.TabQuizz;
 import hashedPwd.AdminLoginPopup;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import javax.swing.ImageIcon;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
@@ -47,24 +48,24 @@ public class SGMenu extends JMenuBar {
 
         // Adding events on each Menu Items to open a new tab and focus it.
         draw.addActionListener(e -> {
-            screenPanel.addTab("Dessin", new TabDraw());
+            screenPanel.addTab("Dessin", new ImageIcon("icons/drawIcon.png"), new TabDraw());
             screenPanel.setSelectedIndex(screenPanel.getTabCount() - 1);
         });
 
         maths.addActionListener(e -> {
-            screenPanel.addTab("Maths", new TabMaths());
+            screenPanel.addTab("Maths", new ImageIcon("icons/mathsIcon.png"), new TabMaths());
             screenPanel.setSelectedIndex(screenPanel.getTabCount() - 1);
         });
 
         quizz.addActionListener(e -> {
-            screenPanel.add("Quizz", new TabQuizz());
+            screenPanel.addTab("Quizz", new ImageIcon("icons/quizzIcon.png"), new TabQuizz());
             screenPanel.setSelectedIndex(screenPanel.getTabCount() - 1);
         });
 
         admin.addActionListener(e -> {
             // Ask for the admin password and if correct open a new AdminTab
             if (AdminLoginPopup.askAdminPassword(screenPanel)) {
-                screenPanel.add("Admin", new TabAdmin());
+                screenPanel.addTab("Admin", new ImageIcon("icons/adminIcon.png"), new TabAdmin());
                 screenPanel.setSelectedIndex(screenPanel.getTabCount() - 1);
             } else {
                 // If incorrect display an error popup

@@ -7,6 +7,7 @@ package gui;
 import gui.Home.TabHome;
 import java.awt.BorderLayout;
 import java.awt.HeadlessException;
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
@@ -47,7 +48,8 @@ public class SGFrame extends JFrame{
         this.add(menubar, BorderLayout.NORTH);
         // Adding the home page when the application is openned
         homeTab = new TabHome(screenZone);
-        screenZone.addTab("Accueil", homeTab);
-        
+        screenZone.addTab("Accueil", new ImageIcon("icons/homeIcon.png"), homeTab); 
     }
 }
+
+

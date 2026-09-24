@@ -4,14 +4,10 @@ import containers.LabelAndField;
 import dao.Dao;
 import dao.DaoFactory;
 import dao.DaoQuizz;
-import dbConnection.DbConnection;
-import dbConnection.DbConnectionException;
 import entities.Quizz;
 import java.awt.FlowLayout;
 import java.util.Collection;
-import java.util.List;
 import javax.swing.BorderFactory;
-import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ButtonGroup;
 import javax.swing.JComboBox;
@@ -19,7 +15,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
-import javax.swing.JTabbedPane;
 
 /**
  *
