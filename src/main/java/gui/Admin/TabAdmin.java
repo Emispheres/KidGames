@@ -8,13 +8,6 @@ import dbConnection.DbConnection;
 import dbConnection.DbConnectionException;
 import entities.Quizz;
 import java.awt.FlowLayout;
-import java.awt.GridBagLayout;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Collection;
 import java.util.List;
 import javax.swing.BorderFactory;
@@ -23,6 +16,7 @@ import javax.swing.BoxLayout;
 import javax.swing.ButtonGroup;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTabbedPane;
@@ -38,11 +32,9 @@ import javax.swing.JTabbedPane;
         private String Q, A;
         private JPanel levelList, QAPanel, buttonPanel;
         private JComboBox questionBox;
-        private ButtonGroup levelGroup;
         private JLabel QALabel;
         private Dao bddQuizz;
         private LabelAndField questionPanel, answerPanel;
-        private DifficultyAdmin difficultyBtns;
         private JRadioButton jrb1, jrb2;
 
         public TabAdmin() {
@@ -90,7 +82,7 @@ import javax.swing.JTabbedPane;
         levelList.setLayout(new FlowLayout(FlowLayout.LEFT));
         Quizz qLevel = new Quizz();
         // Les labels des boutons radio
-        levelGroup = new ButtonGroup();
+        new ButtonGroup();
         jrb1 = new JRadioButton("Facile");
         jrb2 = new JRadioButton("Difficile");
         ButtonGroup bg = new ButtonGroup();
@@ -100,11 +92,12 @@ import javax.swing.JTabbedPane;
         this.add(jrb2);
         jrb1.setSelected(true);
 
-        // Gestion des questions
+        // Gestion du champ des questions
         questionPanel = new LabelAndField("Question : ", 50, "Entrez votre question");
-        // Gestion de la réponse
+        // Gestion du champ de la réponse
         answerPanel = new LabelAndField("Réponse : ", 50, "Entrez votre réponse");
 
+        // Affichage de la question selectionnée dans les champs admin
         questionBox.addActionListener((e) -> {
             Quizz quizz = (Quizz) questionBox.getSelectedItem();
             if (quizz == null) {
@@ -124,7 +117,7 @@ import javax.swing.JTabbedPane;
         });
 
         buttonPanel = new JPanel();
-        // Creation of the buttons to allow user to open new games
+        // Creation of the buttons to add a quiiz
         AdminButton addButton = new AdminButton("Ajouter", bddQuizz);
         addButton.addActionListener(e -> {
             String addQuestion = questionPanel.getText();
@@ -140,25 +133,50 @@ import javax.swing.JTabbedPane;
             DaoFactory.quizz().save(qnew);
 
             System.out.println("Ajout OK, ID généré : " + qnew.getId());
-
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Votre quizz a bien été ajouté", 
+                    "Confirmation", 
+                    JOptionPane.INFORMATION_MESSAGE);
             refreshCombo();
             repaint();
             this.revalidate();
         });
-
+        
+        //Creation of button to delete a quizz
         AdminButton deleteButton = new AdminButton("Supprimer", bddQuizz);
 
         deleteButton.addActionListener(e -> {
+                int result = JOptionPane.showConfirmDialog(
+                null,
+                "Êtes vous sur de vouloir supprimer ? ",
+                "Confirmation",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (result == JOptionPane.YES_OPTION) {
             Quizz qDelete = (Quizz) questionBox.getSelectedItem();
             if (qDelete != null) {
                 int id = qDelete.getId();
                 bddQuizz.delete(id); // suppression dans la base
+                JOptionPane.showMessageDialog(null, 
+                        "Vous avez bien supprimé ce quizz", 
+                        "Validation", 
+                        JOptionPane.INFORMATION_MESSAGE);
 
                 // rafraîchir le combo
                 refreshCombo();
-            }
+            }           
+        } else {
+            JOptionPane.showMessageDialog(null,
+                    "Annulation confirmée, le quizz n'est pas supprimé.", 
+                    "Annulation", 
+                    JOptionPane.ERROR_MESSAGE);
+        }
+
         });
 
+        //Creation of button to update a quizz
         AdminButton updateButton = new AdminButton("Modifier", bddQuizz);
         updateButton.addActionListener(e -> {
             Quizz qUpdate = (Quizz) questionBox.getSelectedItem();
@@ -173,10 +191,17 @@ import javax.swing.JTabbedPane;
             qUpdate.setAnswer(addAnswer);
 
             DaoFactory.quizz().save(qUpdate);
+            
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Votre quizz a bien été modifié", 
+                    "Confirmation", 
+                    JOptionPane.INFORMATION_MESSAGE);
             repaint();
             this.revalidate();
 
         });
+        
         // Creation of the panel where to put the buttons
         JPanel buttonZone = new JPanel();
         buttonZone.setLayout(new FlowLayout());

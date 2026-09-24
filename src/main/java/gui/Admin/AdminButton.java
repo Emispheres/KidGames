@@ -24,7 +24,7 @@ public class AdminButton extends JButton{
     
     public AdminButton(String text, Dao bdd) {
         this.setText(text);
-        this.setPreferredSize(new Dimension(100, 50));
+        this.setPreferredSize(new Dimension(125, 50));
         this.addMouseListener(new MouseAdapter(){
             @Override
             public void mouseClicked(MouseEvent me) {
