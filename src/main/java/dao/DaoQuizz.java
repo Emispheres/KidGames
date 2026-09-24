@@ -73,4 +73,6 @@ public class DaoQuizz extends Dao<Quizz> {
             throw new DbConnectionException(ex);
         }
     }
+    
+
 }
