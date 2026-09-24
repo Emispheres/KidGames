@@ -10,6 +10,7 @@ import gui.Quizz.TabQuizz;
 import java.awt.Dimension;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JTabbedPane;
 
@@ -33,11 +34,11 @@ public class HomeButton extends JButton{
             @Override
             public void mouseClicked(MouseEvent me) {
                 switch (text){
-                    case "Dessin" -> {parentPanel.addTab("Dessin", new TabDraw());
+                    case "Dessin" -> {parentPanel.addTab("Dessin", new ImageIcon("icons/drawIcon.png"), new TabDraw());
                         parentPanel.setSelectedIndex(parentPanel.getTabCount() - 1);}
-                    case "Maths" -> {parentPanel.addTab("Maths", new TabMaths());
+                    case "Maths" -> {parentPanel.addTab("Maths", new ImageIcon("icons/mathsIcon.png"), new TabMaths());
                         parentPanel.setSelectedIndex(parentPanel.getTabCount() - 1);}
-                    case "Quizz" -> {parentPanel.addTab("Quizz", new TabQuizz());
+                    case "Quizz" -> {parentPanel.addTab("Quizz", new ImageIcon("icons/quizzIcon.png"), new TabQuizz());
                         parentPanel.setSelectedIndex(parentPanel.getTabCount() - 1);}
                 }
             }
