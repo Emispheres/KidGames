@@ -12,10 +12,11 @@ import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 /**
- *
+ * Class representing the graphic user interface of the whole app.
  * @author Florian Manse
  */
 public class SGFrame extends JFrame{
+    // Attributes
     SGMenu menubar;
     JTabbedPane screenZone;
     TabHome homeTab;
@@ -31,6 +32,10 @@ public class SGFrame extends JFrame{
         this.setVisible(true); // Display of the frame
     }
     
+    /**
+     * Method to set up the whole frame.
+     * @author Florian Manse
+     */
     private void initGui() {
         // Setup the layout of the frame
         getContentPane().setLayout(new BorderLayout());

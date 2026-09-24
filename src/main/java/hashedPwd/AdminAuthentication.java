@@ -12,6 +12,13 @@ import java.util.Properties;
  * @author Florian Manse
  */
 public class AdminAuthentication {
+    
+    /**
+     * Method to read the admin.properties file and return the hashed password.
+     * @return the hashed password in a string.
+     * @throws AdminAuthenticationException 
+     * @author Florian Manse
+     */
     public static String getAdminToken() throws AdminAuthenticationException {
         try {
             Properties props = new Properties();

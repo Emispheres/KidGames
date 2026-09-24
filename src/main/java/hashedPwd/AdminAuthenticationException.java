@@ -4,10 +4,8 @@
  */
 package hashedPwd;
 
-import java.io.IOException;
-
 /**
- *
+ * Class to generate more specific Exception regarding the Admin authentication
  * @author Florian Manse
  */
 public class AdminAuthenticationException extends Exception {

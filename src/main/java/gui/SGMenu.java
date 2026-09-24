@@ -18,11 +18,11 @@ import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
 
 /**
- *
+ * Class representing the MenuBar of the app.
  * @author Florian Manse
  */
 public class SGMenu extends JMenuBar {
-
+    // Attributes
     private JMenu games;
     private JMenuItem draw;
     private JMenuItem maths;
@@ -33,6 +33,11 @@ public class SGMenu extends JMenuBar {
         this.setMenu(screenPanel);
     }
 
+    /**
+     * Method used to set up the whole menu bar
+     * @param screenPanel JTabbedPane where to open the new tabs when needed.
+     * @author Florian Manse
+     */
     private void setMenu(JTabbedPane screenPanel) {
         games = new JMenu("Jeux");
         draw = new JMenuItem("Dessin");
@@ -40,6 +45,7 @@ public class SGMenu extends JMenuBar {
         quizz = new JMenuItem("Quizz");
         admin = new JMenuItem("Admin");
 
+        // Adding events on each Menu Items to open a new tab and focus it.
         draw.addActionListener(e -> {
             screenPanel.addTab("Dessin", new TabDraw());
             screenPanel.setSelectedIndex(screenPanel.getTabCount() - 1);
@@ -56,10 +62,12 @@ public class SGMenu extends JMenuBar {
         });
 
         admin.addActionListener(e -> {
+            // Ask for the admin password and if correct open a new AdminTab
             if (AdminLoginPopup.askAdminPassword(screenPanel)) {
                 screenPanel.add("Admin", new TabAdmin());
                 screenPanel.setSelectedIndex(screenPanel.getTabCount() - 1);
             } else {
+                // If incorrect display an error popup
                 JOptionPane.showMessageDialog(
                         screenPanel, 
                         "Connexion refusée.", 
@@ -68,6 +76,7 @@ public class SGMenu extends JMenuBar {
             }
         });
 
+        // Add everything to the menu bar
         games.add(draw);
         games.add(maths);
         games.add(quizz);

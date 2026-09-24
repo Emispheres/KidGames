@@ -14,11 +14,18 @@ import javax.swing.JButton;
 import javax.swing.JTabbedPane;
 
 /**
- *
+ * Class representing the buttons for the home page
  * @author Florian Manse
  */
 public class HomeButton extends JButton{
     
+    /**
+     * Constructor of the home buttons ("Dessin", "Maths" and "Quizz") with 
+     * integrated events to open a new tab depending the text when clicked.
+     * @param text text to display on the button.
+     * @param parentPanel JTabbedPane where to open the new panels.
+     * @author Florian Manse
+     */
     public HomeButton(String text, JTabbedPane parentPanel) {
         this.setText(text);
         this.setPreferredSize(new Dimension(150, 80));
@@ -34,7 +41,6 @@ public class HomeButton extends JButton{
                         parentPanel.setSelectedIndex(parentPanel.getTabCount() - 1);}
                 }
             }
-            
         });
     }
     

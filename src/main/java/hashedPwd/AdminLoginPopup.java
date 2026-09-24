@@ -19,6 +19,7 @@ public class AdminLoginPopup {
      * Show a dialog popup to ask the user's password
      * @param parentComponent the component to center the popup on
      * @return true if correct password, else false
+     * @author Florian Manse
      */
     public static boolean askAdminPassword(JTabbedPane parentComponent) {
         JPasswordField pwdField = new JPasswordField();

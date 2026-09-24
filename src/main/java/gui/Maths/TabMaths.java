@@ -14,23 +14,27 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 
 /**
- *
+ * Class representing the Maths game.
  * @author Florian Manse
  */
 public class TabMaths extends JPanel {
-
+    // Attributes
     DifficultyChoice difficultyBtns;
     OperationPanel operationZone;
     JPanel opeAndRes;
     InputPanel inputZone;
     ButtonsPanel btnZone;
-
     int difficulty = 1;
 
+    // Methods
     public TabMaths() {
         setTabMaths();
     }
 
+    /**
+     * Method used to build the whole TabMaths.
+     * @author Florian Manse
+     */
     private void setTabMaths() {
         // Layout of the panel
         this.setLayout(new BorderLayout());
@@ -52,6 +56,10 @@ public class TabMaths extends JPanel {
         setButtonZone();
     }
 
+    /**
+     * Method to set the necessary events on the Difficulty buttons.
+     * @author Florian Manse
+     */
     private void setDifficultyButtons() {
         difficultyBtns = new DifficultyChoice();
         difficultyBtns.getEasyBtn().addActionListener(e -> eventRefresh());
@@ -59,6 +67,10 @@ public class TabMaths extends JPanel {
         add(difficultyBtns, BorderLayout.NORTH);
     }
 
+    /**
+     * Method to set the necessary events on the interaction buttons.
+     * @author Florian Manse
+     */
     private void setButtonZone() {
         btnZone = new ButtonsPanel();
         btnZone.getVerifyButton().addActionListener(e -> eventVerify());
@@ -67,6 +79,12 @@ public class TabMaths extends JPanel {
         this.add(btnZone, BorderLayout.SOUTH);
     }
 
+    /**
+     * Method that will be used for the button verify, allow to compare the user's
+     * answer with the expected result, if it is correct it shows a congratulation 
+     * message, else a try again message.
+     * @author Florian Manse
+     */
     private void eventVerify() {
         try {
             // Reading the user answer
@@ -102,13 +120,25 @@ public class TabMaths extends JPanel {
         }
     }
 
+    /**
+     * Method that will be used for the soluce button, allow to show a popup to
+     * give away the answer to the user when asked for it.
+     * @author Florian Manse
+     */
     private void eventSoluce() {
         JOptionPane.showMessageDialog(this, "La réponse est : " + String.valueOf(operationZone.getResult()));
     }
 
+    /**
+     * Method that will be used in the refresh button and the difficulty buttons,
+     * allow to generate a new calculation to display taking into consideration 
+     * the difficulty choice.
+     * @author Florian Manse
+     */
     private void eventRefresh() {
         JRadioButton jrbEasy = difficultyBtns.getEasyBtn();
         JRadioButton jrbHard = difficultyBtns.getHardBtn();
+        // Case where the user selected the easy difficulty
         if (jrbEasy.isSelected()) {
             this.difficulty = 1;
             this.remove(opeAndRes);
@@ -121,6 +151,7 @@ public class TabMaths extends JPanel {
             opeAndRes.repaint();
             opeAndRes.revalidate();
         }
+        // Case where the user selected the hard difficulty
         if (jrbHard.isSelected()) {
             this.difficulty = 2;
             this.remove(opeAndRes);

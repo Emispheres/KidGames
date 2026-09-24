@@ -8,14 +8,16 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 /**
- *
+ * Class representing the 3 buttons at the bottom of the game to interact with the user.
  * @author Florian Manse
  */
 public class ButtonsPanel extends JPanel{
+    // Attributes
     JButton verify;
     JButton soluce;
     JButton refresh;
     
+    // Methods
     public ButtonsPanel(){
         verify = new JButton("Vérifier");
         soluce = new JButton("Solution");

@@ -14,7 +14,7 @@ import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 /**
- *
+ * Class representing the home panel.
  * @author Florian Manse
  */
 public class TabHome extends JPanel{
@@ -23,6 +23,11 @@ public class TabHome extends JPanel{
         setTabHome(parentPanel);        
     }
     
+    /**
+     * Method used to set up the whole home page.
+     * @param parentPanel the JTabbedPane where the home page is going to be displayed.
+     * @author Florian Manse
+     */
     private void setTabHome(JTabbedPane parentPanel){
         
         // Creation of a welcoming message
