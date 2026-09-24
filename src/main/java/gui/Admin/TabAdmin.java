@@ -31,27 +31,38 @@ import javax.swing.JTabbedPane;
  *
  * @author Rémi V
  */
-public class TabAdmin extends JPanel {
-    private String Q, A;
-    private JPanel levelList, QAPanel, buttonPanel;
-    private JComboBox questionBox;
-    private ButtonGroup levelGroup;
-    private JLabel QALabel;
-    private Dao bddQuizz;
-    private LabelAndField questionPanel, answerPanel;
+  
 
-    public TabAdmin() {
+    public class TabAdmin extends JPanel {
 
-        initGui();
-    }
+        private String Q, A;
+        private JPanel levelList, QAPanel, buttonPanel;
+        private JComboBox questionBox;
+        private ButtonGroup levelGroup;
+        private JLabel QALabel;
+        private Dao bddQuizz;
+        private LabelAndField questionPanel, answerPanel;
+        private DifficultyAdmin difficultyBtns;
+        private JRadioButton jrb1, jrb2;
 
-    private void refreshCombo() {
-        questionBox.removeAllItems();
-        Collection<Quizz> list = bddQuizz.list();
-        for (Quizz q : list) {
-            questionBox.addItem(q);
+        public TabAdmin() {
+
+            initGui();
         }
-    }
+
+        private void refreshCombo() {
+            questionBox.removeAllItems();
+            Collection<Quizz> list = bddQuizz.list();
+            for (Quizz q : list) {
+                questionBox.addItem(q);
+            }
+            if (questionBox.getItemCount() > 0) {
+                questionBox.setSelectedIndex(0);
+            }
+
+            questionBox.revalidate();
+            questionBox.repaint();
+        }
     
 
     private void initGui() {
@@ -78,39 +89,39 @@ public class TabAdmin extends JPanel {
         levelList = new JPanel();
         levelList.setLayout(new FlowLayout(FlowLayout.LEFT));
         Quizz qLevel = new Quizz();
-        String[] levels = {"Facile", "Difficile"}; // Les labels des boutons radio
+        // Les labels des boutons radio
         levelGroup = new ButtonGroup();
-        for (String level : levels) {
-            JRadioButton jb = new JRadioButton(level);
-            levelGroup.add(jb); // Ajout au groupe
-            levelList.add(jb); // Ajout au JPanel
-            if (level.equals("Facile")) { // On préselectionne Facile
-                qLevel.setLevel(1);
-                jb.setSelected(true);
-                repaint();
-                revalidate();
-            }
-            else if (level.equals("Difficile")){
-                qLevel.setLevel(2);
-                repaint();
-                revalidate();
-            }
-        }
+        jrb1 = new JRadioButton("Facile");
+        jrb2 = new JRadioButton("Difficile");
+        ButtonGroup bg = new ButtonGroup();
+        bg.add(jrb1);
+        bg.add(jrb2);
+        this.add(jrb1);
+        this.add(jrb2);
+        jrb1.setSelected(true);
 
         // Gestion des questions
         questionPanel = new LabelAndField("Question : ", 50, "Entrez votre question");
         // Gestion de la réponse
         answerPanel = new LabelAndField("Réponse : ", 50, "Entrez votre réponse");
 
-        
         questionBox.addActionListener((e) -> {
             Quizz quizz = (Quizz) questionBox.getSelectedItem();
-            Q = quizz.getQuestion();
-            A = quizz.getAnswer();
-            questionPanel.setText(Q);
-            answerPanel.setText(A);
+            if (quizz == null) {
+                return;
+            }
+
+            questionPanel.setText(quizz.getQuestion());
+            answerPanel.setText(quizz.getAnswer());
+
+            if (quizz.getLevel() == 1) {
+                jrb1.setSelected(true);
+            } else {
+                jrb2.setSelected(true);
+            }
             repaint();
-            this.revalidate();});
+            revalidate();
+        });
 
         buttonPanel = new JPanel();
         // Creation of the buttons to allow user to open new games
@@ -119,9 +130,10 @@ public class TabAdmin extends JPanel {
             String addQuestion = questionPanel.getText();
             String addAnswer = answerPanel.getText();
             Quizz qnew = new Quizz();
+            int level = jrb1.isSelected() ? 1 : 2;
             System.out.println(addQuestion);
             System.out.println(addAnswer);
-            qnew.setLevel(1);
+            qnew.setLevel(level);
             qnew.setQuestion(addQuestion);
             qnew.setAnswer(addAnswer);
 
@@ -130,6 +142,8 @@ public class TabAdmin extends JPanel {
             System.out.println("Ajout OK, ID généré : " + qnew.getId());
 
             refreshCombo();
+            repaint();
+            this.revalidate();
         });
 
         AdminButton deleteButton = new AdminButton("Supprimer", bddQuizz);
@@ -153,11 +167,14 @@ public class TabAdmin extends JPanel {
             String addQuestion = questionPanel.getText();
             String addAnswer = answerPanel.getText();
             qUpdate.setId(id);
-            qUpdate.setLevel(1);
+            int level = jrb1.isSelected() ? 1 : 2;
+            qUpdate.setLevel(level);
             qUpdate.setQuestion(addQuestion);
             qUpdate.setAnswer(addAnswer);
 
             DaoFactory.quizz().save(qUpdate);
+            repaint();
+            this.revalidate();
 
         });
         // Creation of the panel where to put the buttons
