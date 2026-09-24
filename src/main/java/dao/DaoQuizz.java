@@ -17,6 +17,12 @@ public class DaoQuizz extends Dao<Quizz> {
         super("QA", "id");
     }
 
+    
+    /**
+     * Create entity
+     * @param rs
+     * @return 
+     */
     @Override
     protected Quizz createEntity(ResultSet rs) {
         Quizz quizz;
@@ -32,6 +38,8 @@ public class DaoQuizz extends Dao<Quizz> {
         }
         return quizz;
     }
+    
+    
 
     @Override
     protected PreparedStatement createInsertStatement(Quizz entity) throws DbConnectionException {

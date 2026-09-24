@@ -17,11 +17,11 @@ import java.util.Collection;
 public abstract class Dao<T extends Identifiable> {
     
     /**
-     * Nom de la table (relation) utilisée.
+     * Name of the table
      */
     protected String table;
     /**
-     * Nom du champ contenant l'identifiant de la table.
+     * name of the field content id
      */
     protected String idField;
 
@@ -30,35 +30,14 @@ public abstract class Dao<T extends Identifiable> {
         this.idField = idField;
     }
 
-    /**
-     * Méthode hydratant et retournant un objet à partir des données lues depuis
-     * la table.
-     *
-     * @param rs Les données hydratant l'entité
-     * @return Une entité construite ou null en cas d'erreur.
-     */
     protected abstract T createEntity(ResultSet rs) throws DbConnectionException;
 
-    /**
-     * Crée la requête préparée permettant l'insertion dans la table.
-     *
-     * @param entity
-     * @return
-     * @throws DbConnectionException
-     */
     protected abstract PreparedStatement createInsertStatement(T entity) throws DbConnectionException;
 
-    /**
-     * Crée la requête préparée permettant la mise à jour dans la table.
-     *
-     * @param entity
-     * @return
-     * @throws DbConnectionException
-     */
     protected abstract PreparedStatement createUpdateStatement(T entity) throws DbConnectionException;
 
     /**
-     * Ajoute les données de l'entité dans la table.
+     * add in table
      *
      * @param entity
      */
@@ -77,7 +56,7 @@ public abstract class Dao<T extends Identifiable> {
     }
 
     /**
-     * Retourne une entité à partir de son identifiant.
+     * read entity from id
      *
      * @param id L'identifiant de l'entité à récupérer.
      * @return
@@ -98,7 +77,7 @@ public abstract class Dao<T extends Identifiable> {
     }
 
     /**
-     * Mise à jour des données de l'entité dans la table.
+     * Update entity
      *
      * @param entity
      */
@@ -112,7 +91,7 @@ public abstract class Dao<T extends Identifiable> {
     }
 
     /**
-     * Suppression des données de l'entité dans la table.
+     * Delete entity
      *
      * @param entity
      */
@@ -121,7 +100,7 @@ public abstract class Dao<T extends Identifiable> {
     }
 
     /**
-     * Suppression des données de la table connaissant l'identifiant.
+     * Delete entity when you know the ID
      *
      * @param id
      */
@@ -135,28 +114,10 @@ public abstract class Dao<T extends Identifiable> {
         }
     }
 
-    /**
-     * Compte le nombre d'occurrence dans la table.
-     *
-     * @return Le nombre d'occurrences dans la table.
-     */
-    public int count() throws DbConnectionException {
-        String sql = "SELECT COUNT(*) FROM " + table;
-        int count = 0;
-        try (PreparedStatement stmt = DbConnection.getConnection().prepareStatement(sql)) {
-            var rs = stmt.executeQuery();
-            if (rs.next()) {
-                count = rs.getInt(1);
-            }
-        } catch (SQLException ex) {
-            throw new DbConnectionException(ex);
-        }
-        return count;
-    }
 
     /**
-     * Fournit toutes les données de la table sous forme de collection
-     * d'entités.
+     * 
+     *
      *
      * @return Collection d'entités.
      */
@@ -175,7 +136,7 @@ public abstract class Dao<T extends Identifiable> {
     }
 
     /**
-     * Crée ou met à jour la table avec les données de l'entité.
+     * Save the table with the entity add or update
      *
      * @param entity Entité contenant les données à injecter dans la table.
      */
