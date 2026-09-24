@@ -173,6 +173,20 @@ public abstract class Dao<T extends Identifiable> {
         }
         return list;
     }
+    
+    public Collection<T> listQuizzByLevel(int level) throws DbConnectionException{
+        Collection<T> list = new ArrayList<>();
+        String sql = "SELECT * FROM " + table + " WHERE level=" + level;
+        try (PreparedStatement stmt = DbConnection.getConnection().prepareStatement(sql)){
+            var rs = stmt.executeQuery();
+            while(rs.next()){
+                list.add(createEntity(rs));
+            }
+        }catch (SQLException ex){
+            throw new DbConnectionException(ex);
+        }
+        return list;
+    }
 
     /**
      * Crée ou met à jour la table avec les données de l'entité.

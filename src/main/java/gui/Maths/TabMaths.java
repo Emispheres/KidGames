@@ -34,20 +34,25 @@ public class TabMaths extends JPanel {
     private void setTabMaths() {
         // Layout of the panel
         this.setLayout(new BorderLayout());
+        
         // Adding difficulty buttons north of the panel
         setDifficultyButtons();
         this.add(difficultyBtns, BorderLayout.NORTH);
+        
         // Adding the generated operation
         opeAndRes = new JPanel();
         opeAndRes.setLayout(new BoxLayout(opeAndRes, BoxLayout.Y_AXIS));
         operationZone = new OperationPanel(difficulty);
         opeAndRes.add(operationZone);
+        
         // Adding the zone to allow user to answer the question
         inputZone = new InputPanel();
         inputZone.getInputArea().addActionListener(e -> eventVerify());
+        
         opeAndRes.add(inputZone);
         opeAndRes.setBackground(Color.WHITE);
         this.add(opeAndRes, BorderLayout.CENTER);
+        
         // Adding the buttons to allow user interaction
         setButtonZone();
     }
@@ -72,11 +77,13 @@ public class TabMaths extends JPanel {
             // Reading the user answer
             int reponse = inputZone.getAnswer();
             boolean correct = (operationZone.getResult() == reponse);
+            
             // Removing the opeAndRes panel and reforming it
             this.remove(opeAndRes);
             opeAndRes = new JPanel();
             opeAndRes.setLayout(new BoxLayout(opeAndRes, BoxLayout.Y_AXIS));
             opeAndRes.add(operationZone);
+            
             // Creating a custom message depending on the user's answer
             JLabel msg = new JLabel();
             msg.setHorizontalAlignment(JLabel.CENTER);
