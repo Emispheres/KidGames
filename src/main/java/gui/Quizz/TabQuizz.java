@@ -77,7 +77,6 @@ public class TabQuizz extends JPanel implements ActionListener{
         
         
         if (jrbEasy.isSelected()) {
-            System.out.println("easy");
             this.difficulty = 1;
             
             // Remove the old question panel and rebuild it with the new difficulty
@@ -91,7 +90,6 @@ public class TabQuizz extends JPanel implements ActionListener{
             QR.revalidate();
         }
         if (jrbHard.isSelected()) {
-            System.out.println("hard");
             this.difficulty = 2;
             
             // Remove the old question panel and rebuild it with the new difficulty
