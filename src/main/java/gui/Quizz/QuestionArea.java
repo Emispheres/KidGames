@@ -10,6 +10,7 @@ import entities.Quizz;
 import java.awt.*;
 import java.awt.event.*;
 import java.text.Collator;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Deque;
@@ -66,6 +67,19 @@ public class QuestionArea extends JPanel {
         this.add(msgPanel, BorderLayout.CENTER);
     }
     
+    public static String Normalize(String texte) {
+        if (texte == null) return "";
+
+        // 1. Passage en minuscules
+        String minuscules = texte.toLowerCase();
+
+        // 2. Séparation des lettres et des accents
+        String normalise = Normalizer.normalize(minuscules, Normalizer.Form.NFD);
+
+        // 3. Suppression des accents
+        return normalise.replaceAll("\\p{InCombiningDiacriticalMarks}+", "").trim();
+    }
+    
     public void CheckResponse(){
         try {
         // Verification message (False / True)
@@ -75,7 +89,7 @@ public class QuestionArea extends JPanel {
         // Get user answer
         String userAnswer = responseInput.getText();
         //response.char
-        if (response.toLowerCase().equals(userAnswer.toLowerCase())) {
+        if (Normalize(response).equals(Normalize(userAnswer))) {
             
             // Creating a custom message depending on the user's answer
             msg.setHorizontalAlignment(JLabel.CENTER);
