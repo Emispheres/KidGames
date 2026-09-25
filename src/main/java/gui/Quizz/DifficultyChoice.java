@@ -17,6 +17,7 @@ public class DifficultyChoice extends JPanel{
     
     public DifficultyChoice(){
         
+        
         easyButton = new JRadioButton("Facile");
         hardButton = new JRadioButton("Difficile");
         ButtonGroup bg = new ButtonGroup();

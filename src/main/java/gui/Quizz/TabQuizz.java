@@ -75,6 +75,7 @@ public class TabQuizz extends JPanel implements ActionListener{
         JRadioButton jrbEasy = difficultyChoice.getEasyBtn();
         JRadioButton jrbHard = difficultyChoice.getHardBtn();
         
+        
         if (jrbEasy.isSelected()) {
             System.out.println("easy");
             this.difficulty = 1;

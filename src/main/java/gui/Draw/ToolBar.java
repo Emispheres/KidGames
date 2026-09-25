@@ -6,6 +6,7 @@ package gui.Draw;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.util.Hashtable;
 import javax.swing.*;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
@@ -26,6 +27,7 @@ public class ToolBar extends JToolBar implements ActionListener, ChangeListener{
     
     public ToolBar(DrawArea ardoise) {
         
+        // Link to the drawing area
         this.ardoise = ardoise;
         
         // Erase button
@@ -34,7 +36,17 @@ public class ToolBar extends JToolBar implements ActionListener, ChangeListener{
         btnColor = new JButton("Couleurs");
         // Slider for length
         sliderLength = new JSlider(1, 10, 1);
+        sliderLength.setMaximumSize(new Dimension(200,60));
+        // Show only min and max values as labels
+        Hashtable<Integer, JLabel> labelTable = new Hashtable<>();
+        labelTable.put(1, new JLabel("1"));
+        labelTable.put(10, new JLabel("10"));
         
+        sliderLength.setLabelTable(labelTable);
+        sliderLength.setPaintLabels(true);
+        sliderLength.setPaintTicks(true);
+        
+        // Events
         btnEffacer.addActionListener(e-> ardoise.effacer());
         btnColor.addActionListener(this);
         sliderLength.addChangeListener(this);

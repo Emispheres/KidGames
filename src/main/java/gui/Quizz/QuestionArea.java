@@ -43,7 +43,7 @@ public class QuestionArea extends JPanel {
     public QuestionArea(int difficulty) {
         
         setBackground(Color.WHITE);
-        setPreferredSize(new Dimension(200, 100));
+        setPreferredSize(new Dimension(200, 150));
         this.setLayout(new BorderLayout());
         
         // Fetch the list of questions filtered by difficulty level
@@ -58,25 +58,48 @@ public class QuestionArea extends JPanel {
 
         responseInput = new JTextField("Votre réponse");
         
+        // centered question
+        questionOnScreen = new JLabel(currentQuizz.getQuestion());
+        questionOnScreen.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        questionOnScreen.setForeground(Color.BLACK);
+        questionOnScreen.setHorizontalAlignment(SwingConstants.CENTER);
+        questionOnScreen.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        // centered response
+        responseInput.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        responseInput.setForeground(Color.BLACK);
+        responseInput.setHorizontalAlignment(JTextField.CENTER);
+        responseInput.setMaximumSize(new Dimension(280, 36));
+        responseInput.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         currentQuizz.getQuestion();
         response = currentQuizz.getAnswer();
         msgPanel = new JPanel();
         
-        this.add(questionOnScreen, BorderLayout.NORTH);
-        this.add(responseInput, BorderLayout.SOUTH);
-        this.add(msgPanel, BorderLayout.CENTER);
+        //centered panel
+        JPanel centerPanel = new JPanel();
+        centerPanel.add(Box.createVerticalGlue());
+        centerPanel.add(questionOnScreen);
+        centerPanel.add(responseInput);
+        centerPanel.setBackground(Color.WHITE);
+        centerPanel.setLayout(new BoxLayout(centerPanel, BoxLayout.Y_AXIS));
+        centerPanel.add(Box.createVerticalGlue());
+        
+        this.add(centerPanel, BorderLayout.CENTER);
+        this.add(msgPanel, BorderLayout.SOUTH);
     }
     
+    // normalize to lower case and get rid of accents
     public static String Normalize(String texte) {
         if (texte == null) return "";
 
-        // 1. Passage en minuscules
+        // to lower case
         String minuscules = texte.toLowerCase();
 
-        // 2. Séparation des lettres et des accents
+        // separe letters and accents
         String normalise = Normalizer.normalize(minuscules, Normalizer.Form.NFD);
 
-        // 3. Suppression des accents
+        // delete the accentsyy
         return normalise.replaceAll("\\p{InCombiningDiacriticalMarks}+", "").trim();
     }
     
@@ -98,11 +121,12 @@ public class QuestionArea extends JPanel {
                 msg.setFont(new Font("Monospaced", Font.BOLD, 20));
             
         } else {
+            
                 System.out.println(response);
                 msg.setText("Mauvaise réponse, réessayez.");
                 msg.setForeground(Color.RED);
                 msg.setFont(new Font("Monospaced", Font.PLAIN, 20));
-            }
+        }
         
         this.remove(msgPanel);
         msgPanel = new JPanel();
