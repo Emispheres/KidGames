@@ -36,6 +36,7 @@ public class TabQuizz extends JPanel implements ActionListener{
         
         this.setLayout(new BorderLayout());
         
+        // Panel holding the question and response area
         QR = new JPanel();
         QR.setLayout(new BoxLayout(QR, BoxLayout.Y_AXIS));
         
@@ -43,9 +44,11 @@ public class TabQuizz extends JPanel implements ActionListener{
         this.buttons = new ButtonArea();
         this.difficultyChoice = new DifficultyChoice();
         
+        // Get the difficulty radio buttons
         jrbEasy = difficultyChoice.getEasyBtn();
         jrbHard = difficultyChoice.getHardBtn();
         
+        // Reload the questions whenever the difficulty changes
         jrbEasy.addActionListener(e -> eventRefresh());
         jrbHard.addActionListener(e -> eventRefresh());
         
@@ -66,13 +69,17 @@ public class TabQuizz extends JPanel implements ActionListener{
         
     }
     
- private void eventRefresh() {
+    // Reloads the question area with a new question matching the selected difficulty
+    private void eventRefresh() {
+        
         JRadioButton jrbEasy = difficultyChoice.getEasyBtn();
         JRadioButton jrbHard = difficultyChoice.getHardBtn();
         
         if (jrbEasy.isSelected()) {
             System.out.println("easy");
             this.difficulty = 1;
+            
+            // Remove the old question panel and rebuild it with the new difficulty
             this.remove(QR);
             QR = new JPanel();
             QR.setLayout(new BoxLayout(QR, BoxLayout.Y_AXIS));
@@ -85,6 +92,8 @@ public class TabQuizz extends JPanel implements ActionListener{
         if (jrbHard.isSelected()) {
             System.out.println("hard");
             this.difficulty = 2;
+            
+            // Remove the old question panel and rebuild it with the new difficulty
             this.remove(QR);
             QR = new JPanel();
             QR.setLayout(new BoxLayout(QR, BoxLayout.Y_AXIS));
@@ -99,18 +108,21 @@ public class TabQuizz extends JPanel implements ActionListener{
     @Override
     public void actionPerformed(ActionEvent e) {
         
+        // Check the user's answer
         if(e.getSource() == verify) {
             
             questionZone.CheckResponse();
 
         }
         
+        // Show the correct answer
         if(e.getSource() == soluce) {
             
             questionZone.eventSoluce();
 
         }
         
+        // Load a new question at the same difficulty
         if(e.getSource() == refresh) {
             
             eventRefresh();

@@ -14,32 +14,40 @@ import javax.swing.*;
  */
 public class DrawArea extends JPanel {
 
+    // Current cursor position
     private int x = 0, y = 0;
+
+    // Label displaying the current mouse coordinates
     private final JLabel label = new JLabel();
+
+    // The actual drawing surface
     private JPanel dessin = new JPanel();
-    
+
+    // Current brush color
     private Color mouseColor = Color.black;
+
+    // Current brush stroke (thickness/style)
     private BasicStroke stroke = new BasicStroke(1);
-    
-    public DrawArea(){
-        
-       // Définition du layout principal du panneau de l'onglet
+
+    public DrawArea() {
+
+        // Set the main layout for this panel
         this.setLayout(new BorderLayout());
 
         dessin.setBackground(Color.white);
 
-        // On écoute les clics directement sur la zone de dessin
+        // Listen for mouse clicks directly on the drawing area
         dessin.addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
                 x = e.getX();
                 y = e.getY();
                 setLabel(x, y);
-                
+
             }
         });
 
-        // On écoute le déplacement de la souris sur la zone de dessin
+        // Listen for mouse movement (dragging) on the drawing area
         dessin.addMouseMotionListener(new MouseMotionAdapter() {
             @Override
             public void mouseDragged(MouseEvent e) {
@@ -47,7 +55,7 @@ public class DrawArea extends JPanel {
                 g.setColor(mouseColor);
                 g.setStroke(stroke);
                 g.drawLine(x, y, e.getX(), e.getY());
-                
+
                 x = e.getX();
                 y = e.getY();
                 setLabel(x, y);
@@ -56,25 +64,29 @@ public class DrawArea extends JPanel {
 
         setLabel(x, y);
 
-        // Ajout des éléments au panneau courant (this)
+        // Add components to the current panel (this)
         this.add(label, BorderLayout.SOUTH);
         this.add(dessin, BorderLayout.CENTER);
     }
-    
+
+    // Update the label text with the given coordinates
     private void setLabel(int x, int y) {
         label.setText("x=" + x + ", y=" + y);
     }
-    
+
+    // Clear the drawing area
     public void effacer() {
         this.repaint();
     }
-    
+
+    // Set the brush color
     public void setColor(Color color) {
-        this.mouseColor = color; 
+        this.mouseColor = color;
     }
-    
+
+    // Set the brush stroke (thickness/style)
     public void setLength(BasicStroke stroke) {
         this.stroke = stroke;
     }
-    
+
 }

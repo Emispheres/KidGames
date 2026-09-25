@@ -30,13 +30,13 @@ public class QuestionArea extends JPanel {
     public JTextField responseInput;
     // The valid response
     public String response;
-    // The zone where to display the ms after verification
+    // The zone where to display the message after verification
     private JPanel msgPanel;
 
     // Database Quizz Table
     DaoQuizz daoQ = new DaoQuizz();
     
-    // Array of questions the database
+    // Array of questions from the database
     List<Quizz> list;
     
     public QuestionArea(int difficulty) {
@@ -45,7 +45,7 @@ public class QuestionArea extends JPanel {
         setPreferredSize(new Dimension(200, 100));
         this.setLayout(new BorderLayout());
         
-        // On récupère la liste et on filtre par niveau de difficulté
+        // Fetch the list of questions filtered by difficulty level
         list = new ArrayList<>(daoQ.listQuizzByLevel(difficulty));
         
         
@@ -64,7 +64,6 @@ public class QuestionArea extends JPanel {
         this.add(questionOnScreen, BorderLayout.NORTH);
         this.add(responseInput, BorderLayout.SOUTH);
         this.add(msgPanel, BorderLayout.CENTER);
-
     }
     
     public void CheckResponse(){
@@ -73,10 +72,10 @@ public class QuestionArea extends JPanel {
         JLabel msg = new JLabel();
         msg.setHorizontalAlignment(JLabel.CENTER);
         
-        // Get user Answer
+        // Get user answer
         String userAnswer = responseInput.getText();
         //response.char
-        if (response.equals(userAnswer)) {
+        if (response.toLowerCase().equals(userAnswer.toLowerCase())) {
             
             // Creating a custom message depending on the user's answer
             msg.setHorizontalAlignment(JLabel.CENTER);
