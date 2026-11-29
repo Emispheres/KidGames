@@ -1,1 +1,5 @@
 /target/
+
+# Configuration locale (identifiants, hash du mot de passe admin) : ne pas versionner
+src/main/resources/db.properties
+src/main/resources/admin.properties

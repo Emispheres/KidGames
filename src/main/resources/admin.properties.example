@@ -1,3 +1,5 @@
+# Copier ce fichier en "admin.properties" puis remplacer la valeur par le hash du mot de passe admin.
+# Pour générer le hash : lancer la classe hashedPwd.MainClass.
 
 # Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
 # Click nbfs://nbhost/SystemFileSystem/Templates/Other/properties.properties to edit this template
